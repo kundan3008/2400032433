@@ -1,0 +1,38 @@
+import React, { useState } from "react";
+import "./App.css";
+
+export default function App() {
+  const [selected, setSelected] = useState(null);
+
+  const products = [
+    { id: 1, name: "KL Hoodie", price: "₹999", desc: "Warm and comfy hoodie", img: "https://via.placeholder.com/150" },
+    { id: 2, name: "KL Mug", price: "₹299", desc: "Ceramic mug with logo", img: "https://via.placeholder.com/150" },
+  ];
+
+  return (
+    <div className="container">
+      <h2>KL University Store</h2>
+
+      <div className="list">
+        {products.map((p) => (
+          <div key={p.id} className="card" onClick={() => setSelected(p)}>
+            <h4>{p.name}</h4>
+            <p>{p.price}</p>
+          </div>
+        ))}
+      </div>
+
+      {selected && (
+        <div className="popup">
+          <div className="popup-box">
+            <img src={selected.img} alt={selected.name} />
+            <h3>{selected.name}</h3>
+            <p>{selected.price}</p>
+            <p>{selected.desc}</p>
+            <button onClick={() => setSelected(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
